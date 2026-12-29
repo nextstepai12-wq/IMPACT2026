@@ -1,0 +1,29 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="mock.js"></script><script src="config.js"></script>
+<title>لوحة الإدارة</title>
+<section><h2>لوحة الإدارة</h2><form id="login"><input name="e" type="email" placeholder="البريد" required><input name="p" type="password" placeholder="كلمة المرور" required><button>دخول</button></form><p id="msg" role="status"></p>
+<div id="app" hidden><div class="chips"><button data-v="subs">المشاركات</button><button data-v="people">المشاركون</button><button data-v="ment">الملهمون والمرشدون</button><button data-v="qa">الأسئلة</button><button data-v="set">الإعدادات</button><button id="csv">تصدير CSV</button><button id="out" class="alt">خروج</button></div><div id="view"></div></div></section>
+<script>
+let view='subs',rows=[];
+const T={subs:'submissions',people:'participants',ment:'mentors',set:'settings',qa:'questions'},K={subs:'participant_id',people:'id',ment:'id',set:'id',qa:'id'};
+const F={qa:['question','answer'],ment:['name','track','offer','phone','photo_url','sort'],set:['headline','quotes','start_at','end_at','prizes']};
+const AR={headline:'العنوان الرئيسي',quotes:'الجمل التحفيزية (افصل بينها بعلامة |)',question:'السؤال',answer:'الإجابة (يظهر السؤال للجميع بعد حفظها)',name:'الاسم',track:'المسار',offer:'ماذا يقدم للطلبة',phone:'واتساب (مع رمز الدولة)',photo_url:'رابط الصورة',sort:'الترتيب',start_at:'بداية التحدي',end_at:'نهاية التسليم',prizes:'نص الجوائز',full_name:'الاسم',major:'التخصص',num:'رقم',title:'العنوان',problem:'المشكلة',solution:'الحل',link:'الرابط',tools:'الأدوات',publish_ok:'يوافق على النشر',approved:'معتمد',winner:'فائز',is_minor:'دون 18',guardian_ok:'موافقة الولي',created_at:'التسجيل'};
+const fail=e=>{if(e)$('#msg').textContent='خطأ: '+e.message;return !!e};
+function form(r={}){return `<form class="card edit" data-id="${esc(r.id)}">${F[view].map(k=>`<label>${AR[k]}${k=='track'?`<select name="track">${TRACKS.map(t=>`<option ${t==r.track?'selected':''}>${t}</option>`).join('')}</select>`:`<input name="${k}" value="${esc(r[k])}">`}</label>`).join('')}${view=='ment'?'<label>أو ارفع صورة<input type="file" name="file" accept="image/*"></label>':''}<button>حفظ</button>${r.id&&view!='set'?'<button type="button" class="alt" data-del>حذف</button>':''}</form>`}
+async function show(){const {data,error}=await db.from(T[view]).select(view=='subs'?'*,participants(full_name,major,phone,track)':'*').order(K[view]);if(fail(error))return;
+rows=data.map(({participants,code,...r})=>({...participants,...r,...(view=='people'?{code}:{})}));
+if(F[view]){$('#view').innerHTML=`<div class="grid">${rows.map(form).join('')}${view!='set'?form():''}</div>`;return}
+const cols=Object.keys(rows[0]||{}).filter(k=>!['participant_id','id','updated_at'].includes(k));
+$('#view').innerHTML=`<p>العدد: ${rows.length}</p><div class="scroll"><table><tr>${cols.map(c=>`<th>${AR[c]||c}</th>`).join('')}<th></th></tr>${rows.map(r=>{const id=r[K[view]];return `<tr>${cols.map(c=>`<td>${typeof r[c]=='boolean'?(r[c]?'نعم':'لا'):esc(r[c])}</td>`).join('')}<td>${view=='subs'?`<button data-t="approved" data-id="${id}">${r.approved?'إلغاء الاعتماد':'اعتماد'}</button> <button data-t="winner" data-id="${id}">${r.winner?'إلغاء الفوز':'فائز'}</button> `:''}<button class="alt" data-del data-id="${id}">حذف</button></td></tr>`}).join('')}</table></div>`}
+$('#view').onclick=async e=>{const b=e.target,id=b.dataset.id||b.closest('form')?.dataset.id;
+if(b.dataset.t){const r=rows.find(x=>x.participant_id==id);fail((await db.from('submissions').update({[b.dataset.t]:!r[b.dataset.t]}).eq('participant_id',id)).error);show()}
+else if(b.hasAttribute('data-del')){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='اضغط للتأكيد';return}fail((await db.from(T[view]).delete().eq(K[view],id)).error);show()}};
+$('#view').onsubmit=async e=>{e.preventDefault();const f=e.target,o={};F[view].forEach(k=>o[k]=f.elements[k].value||null);if(view=='ment')o.sort=o.sort||0;
+const file=f.elements.file?.files[0];if(file){const p=crypto.randomUUID()+'.'+file.name.split('.').pop(),r=await db.storage.from('media').upload(p,file);if(fail(r.error))return;o.photo_url=db.storage.from('media').getPublicUrl(p).data.publicUrl}
+const q=db.from(T[view]),r=f.dataset.id?await q.update(o).eq('id',f.dataset.id):await q.insert(o);if(!fail(r.error)){$('#msg').textContent='تم الحفظ';show()}};
+document.querySelector('.chips').onclick=e=>{if(e.target.dataset.v){view=e.target.dataset.v;show()}};
+$('#csv').onclick=()=>{if(!rows.length)return;const k=Object.keys(rows[0]),c=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'},a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[k,...rows.map(r=>k.map(x=>r[x]))].map(l=>l.map(c).join(',')).join('\n')]));a.download=T[view]+'.csv';a.click()};
+async function start(){const {data}=await db.rpc('is_admin');$('#app').hidden=!data;login.hidden=!!data;if(data)show();else $('#msg').textContent='هذا الحساب ليس مديرًا.'}
+login.onsubmit=async e=>{e.preventDefault();if(!fail((await db.auth.signInWithPassword({email:login.e.value,password:login.p.value})).error))start()};
+$('#out').onclick=async()=>{await db.auth.signOut();location.reload()};
+db.auth.getSession().then(r=>r.data.session&&start());
+</script></html>
