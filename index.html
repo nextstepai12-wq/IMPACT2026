@@ -183,14 +183,14 @@ const jo=new IntersectionObserver(es=>$('.fab').classList.toggle('off',es[0].isI
 
   window.drawMentors=function(){
     document.querySelector('#chips').innerHTML=['',...TRACKS].map(t=>`<button class="${t==track?'on':''}" data-t="${t}">${t||'الكل'}</button>`).join('');
-    const show=track?mentors.filter(m=>m.track==track):mix(mentors).slice(0,6);
+    const show=track?mentors.filter(m=>m.track==track):mix(mentors);
     list.innerHTML=show.map(m=>{
       const n=waNum(phones[m.id]);
       const btn=n?`<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${n}">تواصل واتساب</a>`
         :code?'':'<a class="btn wa lock" href="#join">تواصل واتساب</a>';
       return `<div class="card">${url(m.photo_url)?`<img src="${url(m.photo_url)}" alt="">`:''}<h3>${esc(m.name)}</h3><small>${esc(m.track)}</small><p>${esc(m.offer)}</p>${btn}</div>`;
     }).join('')||'<p>سيُعلن عن المرشدين قريبًا.</p>';
-    document.querySelector('#mnote').textContent=!track&&mentors.length>6?'تظهر مجموعة من مختلف المسارات. اختر مسارًا لترى كل مرشديه.':'';
+    document.querySelector('#mnote').textContent='';
   };
 
   list.onclick=e=>{
