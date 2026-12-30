@@ -1,3 +1,159 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><style>
+  nav{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px 18px!important;padding-inline:20px!important;max-width:none!important;width:auto!important}
+  nav>span:first-of-type{margin:0!important}
+  nav>span:first-of-type+a{margin-inline-start:auto!important}
+  nav>span:last-of-type{margin:0!important;margin-inline-start:auto!important;float:none!important}header{padding-top:12px!important;margin-top:0!important;min-height:0!important;align-items:flex-start!important}
+@media(min-width:900px){
+  header{padding-bottom:190px!important;margin-bottom:0!important}
+  .stats{margin-top:-170px!important;margin-bottom:30px!important;position:relative;z-index:2}
+}
+
+@media(max-width:900px){
+  nav.open>span:first-of-type~a{display:block!important;flex-basis:100%;text-align:center}
+  nav.open{height:auto!important;max-height:85vh!important;overflow-y:auto!important}
+}
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js">
+    
+</script><script src="mock.js"></script><script src="config.js"></script>
+<title>24 ساعة لصناعة الأثر | NextStep AI</title>
+
+<nav><span style="display:inline-flex;align-items:center;gap:8px;white-space:nowrap">
+  <b dir="ltr" style="color:#0B1F4D;font-size:20px">NextStep AI</b>
+  <img src="logo.png" alt="">
+</span><a href="#about">الفكرة</a><a href="#tracks">المسارات</a><a href="#join">سجّل</a><a href="#mentors">ملهمون ومرشدون</a><a href="#submit">سلّم عملك</a><a href="#gallery">معرض الأثر</a><a href="#faq">الأسئلة</a> <span style="margin-inline-start:auto;float:left;display:inline-flex;gap:8px;align-items:center;white-space:nowrap">
+  <a href="#join" style="background:#fff;color:#0d47a1;padding:6px 14px;border-radius:20px;text-decoration:none;font-weight:700">✍️ سجّل الآن</a>
+  <a href="ضعي_رابط_المجموعة" target="_blank" rel="noopener" style="background:#25D366;color:#000;padding:6px 14px;border-radius:20px;text-decoration:none;font-weight:700">👥 انضم للمجموعة</a>
+</span></nav>
+<header><div><p class="tag">31/12/2026 · من غزة</p><h1 id="headline">24 ساعة لصناعة الأثر</h1><p class="quote" id="quote">من غزة تبدأ الأفكار، وبالعلم نصنع الأثر.</p><p id="state"></p><div class="clock" id="clock"></div><progress id="bar" max="100" value="0" aria-label="ما مضى من وقت التحدي"></progress><p>من 6:00 صباح 31/12 حتى 6:00 صباح 1/1/2027</p><a class="btn" href="#join">احصل على بطاقة مشاركتك</a></div><img class="hero" src="hero.jpg" alt="انطلاق تحدي 24 ساعة لصناعة الأثر، 31/12/2026 الساعة 6 صباحًا"></header>
+<div class="stats"><div><b data-n="24">24</b>ساعة</div><div><b data-n="13">13</b>ملهمًا ومرشدًا</div><div><b data-n="6">6</b>مسارات</div><div><b data-n="1">1</b>إنجاز باسمك</div></div>
+<section id="about"><h2>تخصصك ليس مجرد شهادة، بل فرصة لصناعة أثر</h2><p>تحدٍّ فردي مدته 24 ساعة: تختار مشكلة حقيقية من واقع غزة، وتقدّم لها حلًا أوليًا من تخصصك. أفضل الحلول نسعى خلال 2027 إلى تطويرها مع الشركات والمؤسسات والنقابات. المشاركة مجانية ومفتوحة لطلبة المدارس والجامعات والخريجين والشباب.</p></section>
+<section id="play"><h2>أي مسار يناسبك؟</h2><p>اختر ما تستمتع به:</p><div class="chips" id="quiz"></div><p id="qres" role="status"></p><h3>لا تعرف أي مشكلة تختار؟</h3><button id="idea">ألهمني بسؤال</button><p class="quote" id="itext" role="status"></p></section>
+<section id="tracks"><h2>اختر مسارك</h2><p>اضغط على المسار لترى مرشديه.</p><div class="grid" id="tlist"></div></section>
+<section><h2>كيف تشارك؟</h2><ol><li>سجّل واحفظ رمزك السري.</li><li>اختر مرشدًا من مسارك.</li><li>اختر مشكلة حقيقية واعمل على حلها بمفردك.</li><li>سلّم عملك قبل انتهاء الوقت.</li></ol>
+<div class="grid"><div class="card"><h3>إنجاز باسمك</h3>عملك المعتمد يظهر في معرض الأثر بموافقتك.</div><div class="card"><h3>الجوائز والاحتضان</h3><span id="prizes">تُعلن بعد تأكيدها.</span></div><div class="card"><h3>ادعُ زميلك</h3><p>فكرة واحدة قد تحل مشكلة حيّ كامل.</p><button id="share">شارك الفعالية</button></div></div></section>
+<section><h2>مواعيد مهمة</h2><ul class="time"><li><b>28/12</b> الإعلان عن الملهمين والمرشدين</li><li><b>29/12</b> فتح التسجيل وبطاقات المشاركة</li><li><b>30/12</b> شرح التحدي ومعايير التقييم</li><li><b>31/12، 6:00 صباحًا</b> انطلاق التحدي</li><li><b>1/1/2027، 6:00 صباحًا</b> إغلاق التسليم</li><li><b>بعد التقييم</b> إعلان النتائج في معرض الأثر</li></ul></section>
+<section><h2>كيف نقيّم الأعمال؟</h2><div class="grid"><div class="card"><b>30%</b><br>الأثر والفائدة</div><div class="card"><b>25%</b><br>جودة التنفيذ</div><div class="card"><b>20%</b><br>الإبداع</div><div class="card"><b>15%</b><br>ارتباط الحل بتخصصك</div><div class="card"><b>10%</b><br>وضوح العرض</div></div></section>
+<section><h2>الشروط والخصوصية</h2><ul><li>العمل فردي وباسمك، واذكر الأدوات التي استخدمتها ومنها الذكاء الاصطناعي.</li><li>من هم دون 18 سنة يشاركون بموافقة ولي الأمر.</li><li>ملكية الفكرة لك، ولا تُعرض على أي جهة دون موافقتك.</li><li>رقمك لا يُنشر، ويطّلع عليه فريق الإدارة فقط.</li></ul></section>
+<section id="join"><h2>التسجيل</h2><form id="reg"><input name="n" placeholder="الاسم الكامل" required maxlength="80"><input name="m" placeholder="التخصص أو الصف" required maxlength="80"><input name="p" type="tel" placeholder="رقم الواتساب" required pattern="[+0-9]{9,15}"><select name="t"></select>
+<label class="c"><input type="checkbox" name="minor">عمري أقل من 18 سنة</label><label class="c"><input type="checkbox" name="g">ولي أمري موافق (لمن هم دون 18)</label><button>سجّلني</button></form>
+<p>لديك رمز؟</p><form id="have"><input name="c" placeholder="الرمز السري" required><button class="alt">دخول</button></form><p id="msg" role="status"></p>
+<div id="me" hidden><p>رمزك السري، احفظه ولا تشاركه: <b id="code" dir="ltr"></b></p><label>صورتك للبطاقة (اختيارية، تبقى على جهازك)<input type="file" id="pic" accept="image/*"></label><div class="adj"><label>تكبير الصورة<input type="range" id="zm" min="0.7" max="2" step="0.02" value="1"></label><label>تحريك الصورة للأعلى والأسفل<input type="range" id="mv" min="-0.3" max="0.4" step="0.01" value="0.1"></label></div><canvas id="cv" width="1024" height="1536"></canvas><br><button id="dl">حمّل البطاقة</button> <button id="sc" class="alt">انشرها على صفحاتك</button><p>انشر بطاقتك مع وسم #24_ساعة_أثر وادعُ زملاءك.</p></div></section>
+<section id="mentors"><h2>ملهمون ومرشدون يرافقونك</h2><p>أزرار الواتساب تظهر للمسجلين فقط.</p><div class="chips" id="chips"></div><div class="grid" id="mlist"></div></section>
+<section id="submit"><h2>سلّم عملك</h2><form id="sub"><input name="title" placeholder="عنوان المشكلة" required><textarea name="problem" rows="3" placeholder="ما المشكلة؟ أين؟ ومن يتأثر بها؟" required></textarea><textarea name="solution" rows="4" placeholder="الحل الأولي وأثره المتوقع" required></textarea><input name="link" type="url" placeholder="رابط العمل (Drive، GitHub...)"><input name="tools" placeholder="الأدوات المستخدمة"><label class="c"><input type="checkbox" name="pub">أوافق على نشر اسمي وعملي في المعرض</label><button>أرسل العمل</button></form><p id="smsg" role="status">ملكية الفكرة تبقى لك. المسودة تُحفظ على جهازك إن انقطع الإنترنت.</p></section>
+<section id="gallery"><h2>معرض الأثر</h2><div class="grid" id="glist"></div></section>
+<section id="faq"><h2>أسئلة شائعة</h2><div id="qlist"></div><h3>لديك سؤال آخر؟</h3><form id="ask"><textarea name="q" rows="2" placeholder="اكتب سؤالك" required maxlength="500"></textarea><button>أرسل السؤال</button></form><p id="qmsg" role="status">يلزم التسجيل قبل إرسال سؤال.</p></section>
+<a class="btn fab" href="#join">سجّل واحصل على بطاقتك</a><div id="sp"></div>
+<footer><div class="founder"><img src="founder.jpg" alt="م. أحمد الحايك"><div><small>إعداد وتنفيذ</small><h3>م. أحمد الحايك</h3><p>مؤسس NextStep AI</p><a class="btn" href="https://www.linkedin.com/in/ahmedalhayek/" target="_blank" rel="noopener">حسابي على لينكدإن</a> <a class="btn alt" href="https://www.linkedin.com/in/nextstep-ai/" target="_blank" rel="noopener">صفحة المنصة</a></div></div></footer>
+<script>
+let code='',mentors=[],phones={},track='',photo,start=new Date('2026-12-31T06:00+02:00'),end=new Date('2027-01-01T06:00+02:00');
+const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
+reg.t.innerHTML=TRACKS.map(t=>`<option>${t}</option>`).join('');
+function tick(){const now=new Date(),to=now<start?start:end,s=Math.max(0,(to-now)/1000|0);$('#state').textContent=now<start?'ينطلق التحدي بعد':now<end?'التحدي مستمر، بقي':'انتهى وقت التسليم';$('#clock').innerHTML=[[s/86400,'يوم'],[s/3600%24,'ساعة'],[s/60%60,'دقيقة'],[s%60,'ثانية']].map(([v,n])=>`<span><b>${String(v|0).padStart(2,'0')}</b>${n}</span>`).join('')}
+setInterval(tick,1000);tick();
+setInterval(()=>bar.value=Math.min(100,Math.max(0,(Date.now()-start)/(end-start)*100)),1000);
+const likes=['البرمجة والبيانات','البناء والطاقة','مساعدة الناس صحيًا ونفسيًا','الشرح والتعليم','التصميم والمحتوى','المشاريع والقانون'];
+$('#quiz').innerHTML=likes.map((l,i)=>`<button data-i="${i}">${l}</button>`).join('');
+$('#quiz').onclick=e=>{const i=e.target.dataset.i;if(i==null)return;track=TRACKS[i];drawMentors();$('#qres').innerHTML=`مسارك المقترح: <b>${TRACKS[i]}</b> · <a href="#mentors">تعرّف على مرشديه</a>`};
+const ideas=['ما المشكلة التي تتكرر في بيتك أو حيّك كل يوم؟','ما الذي يعطّل الطلبة عن الدراسة، وكيف تخففه؟','أي خدمة يصعب على كبار السن الوصول إليها؟','ما المعلومة التي يبحث عنها الناس ولا يجدونها بسهولة؟','لو ملكت ساعة كهرباء واحدة، ما الذي تنجزه بها لغيرك؟'];let ii=0;
+$('#idea').onclick=()=>$('#itext').textContent=ideas[ii++%ideas.length];
+$('#tlist').innerHTML=TRACKS.map(t=>`<button class="card track">${t}</button>`).join('');
+$('#tlist').onclick=e=>{if(e.target.matches('.track')){track=e.target.textContent;drawMentors();location.hash='mentors'}};
+ask.onsubmit=async e=>{e.preventDefault();if(!code){$('#qmsg').textContent='سجّل أو ادخل برمزك أولًا.';return}const {error}=await db.rpc('ask_question',{p_code:code,p_q:ask.q.value});$('#qmsg').textContent=error?'لم يُرسل السؤال. حاول مجددًا.':'وصل سؤالك، وسيظهر هنا بعد الإجابة.';if(!error)ask.reset()};
+function drawMentors(){$('#chips').innerHTML=['',...TRACKS].map(t=>`<button class="${t==track?'on':''}" data-t="${t}">${t||'الكل'}</button>`).join('');
+$('#mlist').innerHTML=mentors.filter(m=>!track||m.track==track).map(m=>`<div class="card"><div class="who">${url(m.photo_url)?`<img src="${url(m.photo_url)}" alt="">`:''}<div><h3>${esc(m.name)}</h3><small>${esc(m.track)}</small></div></div><p>${esc(m.offer)}</p>${phones[m.id]?`<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${esc(phones[m.id].replace(/\D/g,''))}">راسله واتساب</a>`:''}</div>`).join('')||'<p>سيُعلن عن المرشدين قريبًا.</p>'}
+$('#chips').onclick=e=>{if(e.target.dataset.t!=null){track=e.target.dataset.t;drawMentors()}};
+async function enter(c){const {data,error}=await db.rpc('me',{p_code:c});if(error||!data?.length){$('#msg').textContent='تعذّر الدخول. تأكد من الرمز والاتصال.';return}
+code=c;store.set('code',c);const u=data[0];$('#code').textContent=c;$('#me').hidden=false;window.u=u;card();
+const r=await db.rpc('mentor_contacts',{p_code:c});phones=Object.fromEntries((r.data||[]).map(x=>[x.id,x.phone||'']));drawMentors()}
+function card(){if(!window.u||!tpl.complete)return;const x=$('#cv').getContext('2d');x.drawImage(tpl,0,0,1024,1536);
+if(photo){const D=226,w=photo.width,h=photo.height,k=Math.max(D/w,D*.9/h)*zm.value,top=546-D/2;x.save();x.beginPath();x.arc(512,546,D/2,0,7);x.clip();x.fillStyle='#fff';x.fillRect(399,top,D,D);x.drawImage(photo,512-w*k/2,top+D*(+mv.value),w*k,h*k);x.restore()}
+x.textAlign='center';x.textBaseline='middle';x.direction='rtl';
+const put=(t,bg,fg,size,r,cx)=>{x.fillStyle=bg;x.fillRect(...r);x.fillStyle=fg;x.font=`700 ${size}px Cairo,Tahoma`;x.fillText(t,cx,r[1]+r[3]/2,r[2]-10)};
+put(window.u.full_name,'#01193e','#fff',56,[232,700,560,106],512);put(window.u.major,'#fefefe','#0B1220',32,[315,839,394,57],512);
+put('NS-'+String(window.u.num).slice(-4).padStart(3,'0'),'#fbfdfd','#0B1220',42,[448,966,220,46],558)}
+const tpl=new Image();tpl.onload=card;tpl.src='card.jpg';document.fonts.ready.then(card);
+$('#pic').onchange=e=>{const f=e.target.files[0];if(!f)return;photo=new Image();photo.onload=card;photo.src=URL.createObjectURL(f)};
+$('#sc').onclick=()=>$('#cv').toBlob(b=>{const f=new File([b],'nextstep-card.png',{type:'image/png'}),d={files:[f],text:'أنا مشارك في 24 ساعة لصناعة الأثر #24_ساعة_أثر '+location.href.split('#')[0]};navigator.canShare?.(d)?navigator.share(d).catch(()=>{}):$('#dl').click()});
+let quotes=['من غزة تبدأ الأفكار، وبالعلم نصنع الأثر.','تخصصك ليس مجرد شهادة، بل فرصة لصناعة أثر.','لا تنتظر التخرج لتبدأ، ابدأ الآن.','مشكلة واحدة تحلها قد تغيّر حياة حيّ كامل.','اختم عامك بأثر، وابدأ 2027 بمشروع.'],qi=0;
+setInterval(()=>$('#quote').textContent=quotes[++qi%quotes.length],5000);
+zm.oninput=mv.oninput=card;
+$('#dl').onclick=()=>{const a=document.createElement('a');a.download='nextstep-card.png';a.href=$('#cv').toDataURL();a.click()};
+function say(t){$('#msg').textContent=t;alert(t)}
+function showCard(){$('#me').scrollIntoView({behavior:'smooth'})}
+reg.onsubmit=async e=>{e.preventDefault();const f=reg;$('#msg').textContent='جارٍ التسجيل...';
+const {data,error}=await db.rpc('register',{p_name:f.n.value,p_major:f.m.value,p_phone:f.p.value,p_track:f.t.value,p_minor:f.minor.checked,p_guardian:f.g.checked});
+if(error){console.error(error);say(error.code==='23505'?'هذا الرقم مسجل. ادخل برمزك.':error.message.includes('guardian')?'يلزم موافقة ولي الأمر.':'لم يتم التسجيل: '+error.message);return}
+await enter(data);
+if(code===data){say('تم تسجيلك ✅ احفظ رمزك: '+data);showCard()}else say('تم تسجيلك، احفظ رمزك: '+data)};
+have.onsubmit=async e=>{e.preventDefault();const c=have.c.value.trim();await enter(c);
+if(code===c){$('#msg').textContent='تم الدخول ✅';showCard()}else alert($('#msg').textContent)};
+const fields=['title','problem','solution','link','tools'];
+try{const d=JSON.parse(store.get('draft'))||{};fields.forEach(k=>sub[k].value=d[k]||'')}catch{}
+sub.oninput=()=>store.set('draft',JSON.stringify(Object.fromEntries(fields.map(k=>[k,sub[k].value]))));
+sub.onsubmit=async e=>{e.preventDefault();if(!code){$('#smsg').textContent='سجّل أو ادخل برمزك أولًا.';return}
+const {error}=await db.rpc('submit_work',{p_code:code,...Object.fromEntries(fields.map(k=>['p_'+k,sub[k].value])),p_publish:sub.pub.checked});
+$('#smsg').textContent=!error?'وصل عملك. يمكنك تعديله قبل انتهاء الوقت.':error.message.includes('closed')?'التسليم مغلق حاليًا.':'لم يُرسل. مسودتك محفوظة، حاول مجددًا.'};
+$('#share').onclick=()=>{const d={title:'24 ساعة لصناعة الأثر',url:location.href.split('#')[0]};navigator.share?navigator.share(d):window.open('https://wa.me/?text='+encodeURIComponent(d.title+' '+d.url))};
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.05});
+if(demo)document.body.insertAdjacentHTML('afterbegin','<div class="demo">وضع تجريبي: لم يُربط Supabase بعد، والبيانات تبقى على هذا الجهاز · <a href="admin.html">لوحة الإدارة</a></div>');
+(async()=>{drawMentors();const s=(await db.from('settings').select().single()).data;if(s){start=new Date(s.start_at);end=new Date(s.end_at);if(s.prizes)$('#prizes').textContent=s.prizes;if(s.headline)$('#headline').textContent=s.headline;if(s.quotes)quotes=s.quotes.split('|').map(x=>x.trim()).filter(Boolean)}
+mentors=(await db.rpc('mentors_public')).data||[];drawMentors();
+$('#glist').innerHTML=((await db.rpc('gallery')).data||[]).map(g=>`<div class="card">${g.winner?'<b>🏆 حل فائز</b>':''}<h3>${esc(g.title)}</h3><p>${esc(g.solution)}</p><b>${esc(g.full_name)}</b><br>${esc(g.track)}${url(g.link)?`<br><a href="${url(g.link)}" target="_blank" rel="noopener">شاهد العمل</a>`:''}</div>`).join('')||'<p>أول الأعمال المعتمدة ستظهر هنا. اجعل عملك منها.</p>';
+$('#qlist').innerHTML=((await db.rpc('faq')).data||[]).map(q=>`<details class="card"><summary>${esc(q.question)}</summary><p>${esc(q.answer)}</p></details>`).join('');
+const c=store.get('code')||'';if(c)enter(c);document.querySelectorAll('section').forEach(e=>io.observe(e))})();
+addEventListener('scroll',()=>sp.style.width=scrollY/(document.body.scrollHeight-innerHeight)*100+'%',{passive:true});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&window.IntersectionObserver){const o=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;o.unobserve(e.target);e.target.animate([{opacity:0,transform:'translateY(28px)'},{opacity:1,transform:'none'}],{duration:600,easing:'ease-out'});e.target.querySelectorAll('[data-n]').forEach(b=>{let i=0,n=+b.dataset.n,t=setInterval(()=>{b.textContent=++i;if(i>=n)clearInterval(t)},700/n)})}),{threshold:.01});document.querySelectorAll('section,.stats').forEach(e=>o.observe(e))}
+const jo=new IntersectionObserver(es=>$('.fab').classList.toggle('off',es[0].isIntersecting));jo.observe($('#join'));
+
+
+
+
+</script>
+
+
+
+<style>
+  #burger{display:none}
+  @media(max-width:900px){
+    #burger{display:block;order:1;margin-inline-start:auto;background:none;border:0;padding:4px 8px;font-size:28px;color:#0B1F4D;box-shadow:none;width:auto}
+    nav>span:last-of-type{order:2;flex-basis:100%;justify-content:center;margin:0!important}
+    nav>span:first-of-type~a{display:none!important;order:3}
+    nav.open>a{display:block!important;flex-basis:100%;text-align:center;margin:0!important;padding:8px;border-top:1px solid #e5eaf3}
+  }
+  #pop{border:0;border-radius:20px;padding:28px;width:min(90vw,380px);text-align:center;color:#0B1F4D;background:#fff;box-shadow:0 20px 60px #0005}
+  #pop::backdrop{background:#0B1F4D99}
+  #pop p{font-size:18px;font-weight:700;line-height:1.8}
+  #pop a{display:block;margin:10px 0;padding:10px;border-radius:30px;background:#25D366;color:#000;text-decoration:none;font-weight:700}
+</style>
+<dialog id="pop">
+  <p id="ptext"></p>
+  <a id="pjoin" target="_blank" rel="noopener">👥 انضم إلى مجموعة التحدي</a>
+  <button onclick="pop.close()">حسناً</button>
+</dialog>
+<script>
+  // زر القائمة للموبايل
+  const nv=document.querySelector('nav');
+  nv.insertAdjacentHTML('beforeend','<button id="burger" type="button" aria-label="القائمة">☰</button>');
+  burger.onclick=()=>nv.classList.toggle('open');
+  nv.addEventListener('click',e=>{if(e.target.tagName==='A')nv.classList.remove('open')});
+
+  // الرسائل بنص الشاشة
+  window.alert=()=>{}; // النافذة الجديدة بتحل محل التنبيه القديم
+  pjoin.href=nv.querySelector('a[target="_blank"]').href; // نفس رابط المجموعة اللي بالهيدر
+ ['msg','smsg','qmsg'].forEach(id=>{
+    const el=document.getElementById(id);
+    new MutationObserver(()=>{
+      const t=el.textContent;
+      if(t.startsWith('جارٍ'))return;
+      ptext.textContent=t.startsWith('وصل')?'🎉 '+t:t;
+      pjoin.style.display=/^(تم تسجيلك|وصل عملك)/.test(t)?'block':'none';
+      if(!pop.open)pop.showModal();
+    }).observe(el,{childList:true});
+  });
+</script>
+
+
 <!-- تعديل قسم المرشدين: الصق هذا الملف كله قبل </html> مباشرة -->
 <style>
   #mlist{display:grid!important;grid-template-columns:1fr;gap:16px}
@@ -43,3 +199,5 @@
   drawMentors();
 })();
 </script>
+
+</html>
